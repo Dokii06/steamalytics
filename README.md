@@ -1,64 +1,134 @@
-# Steamalytics — Dashboard Analisis Popularitas dan Eksplorasi Game Steam
+# Steamalytics
 
-Proyek akhir Data Visualization kelompok Farenheit ini membantu pengguna Steam dan calon pembeli menjelajahi aplikasi berdasarkan harga, genre, popularitas, estimasi jumlah pemilik, dan dukungan platform. Pertanyaan utamanya: apakah aplikasi berbayar memiliki Peak CCU lebih tinggi dibandingkan aplikasi Harga 0?
+**Dashboard Analisis Popularitas dan Eksplorasi Game Steam**
 
-## Dashboard dan halaman pengembangan
+Steamalytics adalah dashboard interaktif berbasis Streamlit yang dikembangkan untuk membantu pengguna Steam mengeksplorasi dan membandingkan aplikasi berdasarkan harga, popularitas, ulasan pengguna, genre, estimasi kepemilikan, serta kompatibilitas platform.
 
-Dashboard utama menampilkan total aplikasi, jumlah aplikasi Harga 0 dan Berbayar, serta Peak CCU tertinggi. Grafik Plotly menampilkan 10 aplikasi teratas berdasarkan Peak CCU, komposisi kategori harga, 10 genre dengan aplikasi terbanyak, dan histogram harga berbayar. Histogram hanya menampilkan harga sampai persentil ke-99 kelompok berbayar agar distribusinya terbaca; dataset dan indikator lain tetap utuh.
+Proyek ini dikembangkan oleh kelompok **Farenheit** untuk memenuhi tugas akhir mata kuliah Data Visualisasi, Program Studi Informatika, Fakultas Ilmu Komputer, Universitas Singaperbangsa Karawang.
 
-Tiga halaman berikut masih berupa kerangka:
+**[Buka dashboard Steamalytics](http://steamalytics.streamlit.app/)**
 
-- **Harga 0 vs Berbayar:** rata-rata, median, distribusi dan proporsi Peak CCU positif, peringkat per kategori, estimasi pemilik, serta persentase ulasan positif sebagai pendukung.
-- **Jelajahi Game:** katalog dengan pencarian, filter harga, genre, platform, Peak CCU, estimasi pemilik dan ulasan, urutan awal berdasarkan Peak CCU, serta tautan Steam.
-- **Insight Game:** perbandingan dalam genre, hubungan harga dan estimasi pemilik dengan Peak CCU, serta pilihan game berdasarkan platform.
-
-## Dataset
-
-`data/steamalytics_games_dashboard.csv` merupakan hasil pengolahan di Google Colab dari [Steam Games Dataset (Kaggle)](https://www.kaggle.com/datasets/artermiloff/steam-games-dataset), snapshot Maret 2025. Revisi ini memuat 89.618 baris dan 24 atribut:
-
-| Kelompok | Kolom |
-| --- | --- |
-| Identitas dan tautan | `appid`, `name`, `steam_url` |
-| Rilis | `release_date`, `release_year`, `release_month` |
-| Harga | `price`, `price_status` |
-| Genre dan pengembang | `genres_text`, `developers_text` |
-| Ulasan keseluruhan dan terkini | `num_reviews_total`, `pct_pos_total`, `num_reviews_recent`, `pct_pos_recent` |
-| Popularitas | `peak_ccu` |
-| Platform | `windows`, `mac`, `linux` |
-| Rentang dan titik tengah estimasi pemilik | `estimated_owners`, `owners_min`, `owners_max`, `owners_midpoint` |
-| Penanda kecukupan ulasan | `layak_ulasan_100`, `layak_ulasan_500` |
-
-Semua halaman membaca CSV melalui `load_data()` di `data_loader.py`. Fungsi ini memeriksa skema dan identitas aplikasi tanpa membersihkan ulang data. `app.py` berisi dashboard utama dan navigasi ke `pages/`. Tema dark navy diatur di `.streamlit/config.toml`.
-
-### Cara membaca angka
-
-- Peak CCU adalah jumlah pemain serentak tertinggi yang tercatat per aplikasi, bukan pengguna unik atau pemain online saat ini. Puncak tiap aplikasi tidak boleh dijumlahkan sebagai total pengguna Steam. Nilai nol bukan bukti bahwa aplikasi tidak pernah dimainkan.
-- Harga 0 berlaku pada snapshot dan tidak selalu berarti gratis permanen. Dashboard tidak mengasumsikan satuan mata uang.
-- Dataset dapat mencakup aplikasi non-game. Setiap aplikasi dihitung sekali per genre, tetapi genre dapat tumpang tindih.
-- Estimasi jumlah pemilik berupa rentang, bukan angka pasti. Titik tengah hanya pendekatan deskriptif; rentang 0–0 bukan bukti tidak ada pemilik.
-- Batas default 100 ulasan hanya untuk analisis persentase ulasan positif, bukan Peak CCU. Hubungan yang terlihat tidak menyatakan sebab-akibat.
-
-## Instalasi dan menjalankan dashboard
-
-Buka folder proyek di PowerShell. Pastikan CSV berada di lokasi yang disebutkan di atas, lalu jalankan:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
-```
-
-Buka alamat lokal yang ditampilkan Streamlit di terminal (biasanya `http://localhost:8501`).
-
-## Tim Pengembang
-
-Kelompok Farenheit
+## Anggota Kelompok
 
 - Zaldy Seno Yudhanto
 - Rafaisya Dwi Adrianto
 - Syafiq Affiful Azmi
 
-Program Studi Informatika  
-Fakultas Ilmu Komputer  
-Universitas Singaperbangsa Karawang  
-2026
+## Dataset
+
+Sumber: [Steam Games Dataset 2025 — Kaggle](https://www.kaggle.com/datasets/artermiloff/steam-games-dataset).
+
+Dataset merupakan snapshot Maret 2025 yang mencakup 89.618 aplikasi Steam dengan 47 atribut awal. Setelah pengolahan data, 24 atribut yang relevan dipilih untuk digunakan pada dashboard.
+
+## Metodologi
+
+1. Data Understanding: memahami struktur, tipe, dan karakteristik data.
+2. Data Preparation: menangani nilai tidak valid, memeriksa duplikasi, melakukan transformasi atribut, dan memvalidasi data.
+3. Exploratory Data Analysis (EDA): mengeksplorasi distribusi harga, genre, Peak CCU, dan estimasi kepemilikan.
+4. Analisis: menjawab delapan pertanyaan analisis terkait popularitas, harga, genre, platform, estimasi pemilik, dan ulasan positif.
+5. Implementasi: menyajikan hasil analisis melalui dashboard Streamlit dengan grafik dan filter interaktif.
+
+## Fitur Dashboard
+
+- KPI dan ringkasan katalog Steam.
+- Perbandingan aplikasi harga nol dan berbayar.
+- Analisis popularitas berdasarkan Peak CCU, genre, harga, dan estimasi pemilik.
+- Visualisasi distribusi harga, kategori ulasan, tren rilis, dan kompatibilitas platform.
+- Pencarian serta filter berdasarkan preferensi pengguna.
+- Hidden Gems untuk mengeksplorasi alternatif aplikasi dengan ulasan positif tinggi.
+- Perbandingan antar-aplikasi dan tautan menuju halaman Steam.
+
+## Hasil Utama Analisis
+
+Berdasarkan hasil analisis pada notebook Google Colab:
+
+| Indikator | Harga nol | Berbayar |
+| --- | ---: | ---: |
+| Jumlah aplikasi | 14.160 | 75.458 |
+| Rata-rata Peak CCU | 251,02 | 69,69 |
+| Median Peak CCU | 0 | 0 |
+| Rata-rata ulasan positif (minimum 100 ulasan) | 78,29% | 80,51% |
+
+Aplikasi harga nol memiliki rata-rata Peak CCU yang lebih tinggi, sedangkan aplikasi berbayar memiliki rata-rata persentase ulasan positif yang lebih tinggi pada kelompok aplikasi dengan minimal 100 ulasan. Temuan ini memperlihatkan bahwa popularitas berdasarkan aktivitas pemain dan penilaian pengguna merupakan indikator yang berbeda. Pengguna sebaiknya mempertimbangkan beberapa indikator sekaligus ketika memilih game.
+
+## Teknologi
+
+- Python
+- Google Colab
+- Pandas dan NumPy
+- Matplotlib dan Seaborn
+- Plotly
+- Streamlit
+- Git dan GitHub
+- Streamlit Community Cloud
+
+## Struktur Proyek
+
+```text
+steamalytics/
+├── .streamlit/
+│   └── config.toml
+├── assets/
+│   └── logo.png
+├── data/
+│   └── steamalytics_games_dashboard.csv
+├── notebooks/
+│   └── Steamalytics_Farenheit_Final.ipynb
+├── pages/
+├── app.py
+├── app_style_normal.py
+├── data_loader.py
+├── requirements.txt
+└── README.md
+```
+
+## Cara Menjalankan Secara Lokal
+
+Pastikan Python sudah terpasang. Clone repository ini atau unduh source code, lalu buka terminal pada folder proyek.
+
+**1. Buat virtual environment**
+
+```bash
+python -m venv .venv
+```
+
+**2. Aktifkan virtual environment**
+
+Windows (PowerShell):
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+macOS/Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+**3. Instal dependensi**
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+**4. Jalankan dashboard**
+
+```bash
+python -m streamlit run app.py
+```
+
+Buka `http://localhost:8501` pada browser.
+
+## Catatan dan Keterbatasan
+
+- Peak CCU adalah jumlah pemain serentak tertinggi yang tercatat dalam dataset, bukan jumlah pemain unik atau pemain online saat ini.
+- Estimasi pemilik berbentuk rentang; nilai tengah digunakan sebagai pendekatan numerik dalam analisis.
+- Harga nol tidak selalu menunjukkan model bisnis free-to-play permanen.
+- Dataset mencakup aplikasi Steam, termasuk aplikasi non-game. Genre dan platform dapat saling tumpang tindih.
+- Hasil analisis bersifat deskriptif berdasarkan snapshot Maret 2025, bukan data real-time dan bukan bukti hubungan sebab-akibat.
+
+---
+
+**Farenheit — Informatika, Fasilkom UNSIKA**  
+Proyek Akhir Data Visualisasi
